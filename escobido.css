@@ -1,0 +1,343 @@
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f3f4;
+            color: #222;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        body.dark {
+            background-color: #121816;
+            color: #e2e8f0;
+        }
+        .serif-text {
+            font-family: 'Merriweather', serif;
+        }
+        .pill-input {
+            width: 100%;
+            background-color: #ffffff;
+            border: 1px solid #d1ded6;
+            border-radius: 9999px;
+            padding: 8px 18px;
+            font-size: 0.875rem;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+            outline: none;
+            transition: all 0.2s;
+        }
+        body.dark .pill-input {
+            background-color: #1e2925;
+            border-color: #2d3f37;
+            color: #f1f5f9;
+        }
+        .pill-input:focus {
+            border-color: #a8d5be;
+            box-shadow: 0 0 0 3px rgba(114, 224, 162, 0.25);
+        }
+        .pill-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%206b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+        }
+        .soft-card {
+            background-color: #ffffff;
+            border: 1px solid #cce5d8;
+            border-radius: 1.25rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+        body.dark .soft-card {
+            background-color: #1a2320;
+            border-color: #2a3832;
+        }
+        .pink-btn {
+            background-color: #e2c0d8;
+            color: #1a1a1a;
+            border: 1px solid #cfa3c3;
+            border-radius: 9999px;
+            font-weight: 700;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        .pink-btn:hover {
+            background-color: #d8afcd;
+            transform: translateY(-1px);
+        }
+        .pink-btn:active {
+            transform: translateY(0);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Announcement Bar Container */
+.announcement-bar {
+    background-color: #ffc107; /* Bright yellow banner background */
+    width: 100%;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Centered Content Layout */
+.announcement-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Text Formatting */
+.announcement-text {
+    font-size: 0.9rem;
+    color: #1a1a1a; /* Dark gray / black text */
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Dismiss Button Styling */
+.btn-dismiss {
+    background-color: transparent;
+    border: 1px solid #1a1a1a;
+    color: #1a1a1a;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-dismiss:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Portal Highlights Section */
+.portal-highlights {
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+/* Carousel Container */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Slide Styling */
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Caption Overlay (Floating Box at Bottom) */
+.carousel-caption {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    background: rgba(15, 34, 53, 0.85); /* Dark semi-transparent navy background */
+    color: #ffffff;
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+}
+
+.carousel-caption h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.carousel-caption p {
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    margin: 0;
+}
+
+/* Navigation Arrow Buttons */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.3);
+    color: #ffffff;
+    border: none;
+    font-size: 1.5rem;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+    z-index: 10;
+}
+
+.carousel-btn:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.prev-btn { left: 15px; }
+.next-btn { right: 15px; }
+
+/* Bottom Line Indicators */
+.carousel-indicators {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 15;
+}
+
+.indicator {
+    width: 30px;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background-color 0.3s ease, width 0.3s ease;
+}
+
+.indicator.active {
+    background-color: #ffffff;
+    width: 40px;
+}
+
+.checklist-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    max-width: 650px;
+    margin: 20px auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+}
+
+.checklist-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 15px;
+}
+
+/* Guidelines Container (Hidden by default) */
+.guidelines-box {
+    display: none; /* Nakatago ito sa simula */
+    background-color: #f8fafc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.guidelines-intro {
+    font-size: 0.88rem;
+    color: #4b5563;
+    margin-bottom: 10px;
+}
+
+.guidelines-list {
+    margin-left: 20px;
+    color: #4b5563;
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+/* Button Alignment & Styling */
+.btn-container {
+    display: flex;
+    justify-content: center;
+}
+
+.toggle-btn {
+    background-color: transparent;
+    border: 1px solid #1f2937;
+    color: #1f2937;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Active State (When Guidelines are visible / Hide Guidelines) */
+.toggle-btn.active {
+    background-color: #64748b; /* Dark gray fill when open */
+    color: #ffffff;
+    border-color: #64748b;
+}
+
+.toggle-btn:hover {
+    opacity: 0.9;
+}
+
+/* Back to Top Button Styling */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background-color: #db2777; /* Kulay pink na tugma sa dashboard mo */
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+}
+
+/* Ipapakita lang kapag nag-scroll pababa */
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    transform: scale(1.1);
+    background-color: #be185d;
+}
