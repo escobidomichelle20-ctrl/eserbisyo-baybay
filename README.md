@@ -58,7 +58,7 @@ Setup Instructions
    tables when the application connects, but the migration files are needed
    for the full system.
 6. Visit:
-   http://localhost/lab09_interactive_site_Espino/eserbisyo/
+   (http://localhost/eserbisyo/)
 
 Accounts
 --------
