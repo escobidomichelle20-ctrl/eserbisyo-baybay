@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Serbisyo Baybay - Portal</title>
+  <style>
+    :root {
+      --sidebar-bg: #dcfce7;
+      --main-bg: #f0f9ff;
+      --card-bg: #ffffff;
+      --brand-accent-bg: #e0f2fe;
+      --brand-primary: #0369a1;
+      --brand-primary-hover: #075985;
+      --card-gray: #e2e8f0;
+      --text-dark: #1a1a1a;
+      --text-muted: #6e6e6e;
+      --border-color: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--main-bg); color: var(--text-dark); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+
+    /* SIGN IN PAGE CONTAINER (Eksaktong gaya sa pangalawang larawan) */
+    #login-screen {
+      display: flex;
+      width: 1050px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+    .login-left {
+      width: 48%;
+      background-color: #ecfccb;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .login-right {
+      width: 52%;
+      padding: 40px;
+    }
+    .brand-top { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; }
+    .brand-icon { width: 36px; height: 36px; flex: 0 0 36px; background: #fff; border-radius: 50%; object-fit: contain; border: 1px solid var(--border-color); }
+    
+    .portal-tabs {
+      display: flex;
+      background: var(--brand-accent-bg);
+      border-radius: 30px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 26px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .purok-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .purok-badge {
+      background: #dcfce7;
+      border: none;
+      padding: 10px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .login-right h2 { font-size: 28px; font-weight: 800; margin-bottom: 4px; }
+    .login-right p { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
+    .login-right label { font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px; }
+    .login-right input, .login-right select {
+      width: 100%; padding: 10px 14px; margin-bottom: 14px;
+      border-radius: 10px; border: 1px solid var(--border-color); background: #f8f9fa; font-size: 13px;
+    }
+    .btn-login {
+      background: var(--brand-primary); border: 1px solid var(--brand-primary-hover);
+      color: #fff; padding: 12px; border-radius: 30px; font-weight: 700; cursor: pointer; width: 100%; font-size: 15px; margin-top: 10px;
+    }
+
+    /* MAIN ADMIN PORTAL (8 SECTIONS) */
+    #app-container { display: none; width: 100vw; height: 100vh; background-color: var(--main-bg); }
+    .portal-layout { display: flex; width: 100%; height: 100%; }
+    .sidebar {
+      width: 260px; background-color: var(--sidebar-bg);
+      border-right: 1px solid var(--border-color);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px 16px; flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 16px; }
+    .brand-logo { width: 40px; height: 40px; flex: 0 0 40px; background: #fff; border-radius: 50%; object-fit: contain; border: 1px solid var(--border-color); }
+    .nav-links { list-style: none; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; max-height: calc(100vh - 200px); }
+    .nav-links li { padding: 10px 12px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; transition: 0.2s; }
+    .nav-links li:hover, .nav-links li.active { background-color: rgba(255, 255, 255, 0.7); }
+
+    .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow-y: auto; }
+    .topbar { background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); padding: 14px 30px; display: flex; justify-content: space-between; align-items: center; }
+    .content-area { padding: 28px 32px; flex: 1; }
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .page-header h1 { font-size: 26px; font-weight: 800; }
+    .page-subtitle { font-size: 13px; color: var(--text-muted); font-weight: 600; margin-top: 4px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .stat-card.gray { background: var(--card-gray); border: none; }
+    .stat-label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .stat-value { font-size: 26px; font-weight: 800; margin-top: 8px; }
+
+    .panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 20px; margin-bottom: 20px; }
+    .panel.brand-accent { background: var(--brand-accent-bg); border: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th { background: rgba(0,0,0,0.04); text-align: left; padding: 10px; font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
+    td { padding: 10px; border-bottom: 1px solid var(--border-color); }
+
+    .pill-btn { background: var(--brand-primary); border: 1px solid var(--brand-primary-hover); color: #fff; padding: 8px 18px; border-radius: 20px; font-weight: 700; cursor: pointer; font-size: 13px; }
+    .form-inline { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .form-inline input, .form-inline select { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); }
+  </style>
+</head>
+<body>
+
+  <!-- SIGN IN PAGE (Eksaktong Disenyo sa Ikalawang Larawan) -->
+  <div id="login-screen">
+    <div class="login-left">
+      <div>
+        <div class="brand-top">
+          <img class="brand-icon" src="../assets/img/barangay-baybay-seal.png" alt="Barangay Baybay seal">
+          <div>
+            <h4 style="font-size:13px; font-weight:800;">E-Serbisyo Baybay</h4>
+            <span style="font-size:11px; color:var(--text-muted);">E Certificate Management System</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h1 style="font-size: 24px; font-weight: 800; line-height: 1.3; margin-bottom: 12px;">One portal for every barangay document in Burgos.</h1>
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">Clearances, indigency certificates, business permits and cedula — requested online, processed by your barangay, consolidated by the municipality.</p>
+        
+        <div class="purok-grid">
+          <button class="purok-badge">Purok 1</button>
+          <button class="purok-badge">Purok 4</button>
+          <button class="purok-badge">Purok 2</button>
+          <button class="purok-badge">Purok 5</button>
+          <button class="purok-badge">Purok 3</button>
+          <button class="purok-badge">Purok 6</button>
+        </div>
+      </div>
+      <p style="font-size: 11px; color: var(--text-muted);">Local Government Unit of Burgos · Connected to MySQL Database</p>
+    </div>
+
+    <div class="login-right">
+      <h2>Sign In</h2>
+      <p>Choose the portal you belong to.</p>
+
+      <!-- Toggle Tabs para sa Resident at Barangay Admin[cite: 32] -->
+      <div class="portal-tabs">
+        <button class="tab-btn active" id="tab-resident" onclick="switchPortal('resident')">Resident</button>
+        <button class="tab-btn" id="tab-admin" onclick="switchPortal('admin')">Barangay Admin</button>
+      </div>
+
+      <!-- Resident Form Fields -->
+      <div id="resident-form">
+        <label>Full Name (Shown to Admin)</label>
+        <input type="text" id="res-login-name" placeholder="e.g. Juan Dela Cruz" />
+        <label>Email or Resident ID</label>
+        <input type="text" id="res-login-email" placeholder="michaylyx20@gmail.com" />
+      </div>
+
+      <!-- Admin Form Fields -->
+      <div id="admin-form" style="display: none;">
+        <label>Admin Email</label>
+        <input type="email" id="login-email" value="admin@baybay.gov.ph" placeholder="Admin Email" />
+        <label>Password</label>
+        <input type="password" id="login-pass" value="admin123" placeholder="********" />
+      </div>
+
+      <label>Purok</label>
+      <select id="login-purok">
+        <option>Purok 1</option><option>Purok 2</option><option>Purok 3</option><option>Purok 4</option><option>Purok 5</option><option>Purok 6</option>
+      </select>
+
+      <button class="btn-login" onclick="handleLogin()">Sign In</button>
+      <p id="login-error" style="color:red; font-size:12px; margin-top:10px; text-align:center;"></p>
+      <p style="font-size: 11px; color: var(--text-muted); margin-top: 16px; text-align: center;">Admin Demo: admin@baybay.gov.ph | admin123</p>
+    </div>
+  </div>
+
+  <!-- MAIN ADMIN PORTAL (8 SECTIONS) -->
+  <div id="app-container">
+    <div class="portal-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand">
+            <img class="brand-logo" src="../assets/img/barangay-baybay-seal.png" alt="Barangay Baybay seal">
+            <div>
+              <h4 style="font-size:13px; font-weight:800;">E-Serbisyo Baybay</h4>
+              <span style="font-size:10px; color:gray;">Admin Management System</span>
+            </div>
+          </div>
+          <ul class="nav-links" id="nav-menu">
+            <li class="active" data-target="dashboard">Dashboard</li>
+            <li data-target="residents">Resident Management</li>
+            <li data-target="requests">Request Management</li>
+            <li data-target="processing">Document Processing</li>
+            <li data-target="payments">Payment Management</li>
+            <li data-target="appointments">Appointment Management</li>
+            <li data-target="templates">Document Templates</li>
+            <li data-target="reports">Reports</li>
+            <li data-target="logs" style="color:#6b2158; font-weight:bold;">Audit Trail (Sino/Ano/Kailan)</li>
+          </ul>
+        </div>
+        <div style="border-top:1px solid var(--border-color); padding-top:12px;">
+          <button class="pill-btn" style="width:100%;" onclick="handleLogout()">Sign out</button>
+        </div>
+      </aside>
+
+      <!-- CONTENT WRAPPER -->
+      <div class="main-wrapper">
+        <header class="topbar">
+          <div>
+            <span style="font-size:12px; color:gray;">Barangay Baybay</span>
+            <h3 style="font-size:16px; font-weight:800;">Admin Portal</h3>
+          </div>
+          <div style="text-align:right;">
+            <h4 id="current-admin-display" style="font-size:14px; font-weight:800;">MAMA delasa</h4>
+            <span style="font-size:11px; color:gray;">Purok 1 - Baybay</span>
+          </div>
+        </header>
+
+        <main class="content-area">
+
+          <!-- 1. DASHBOARD[cite: 23] -->
+          <section id="dashboard" class="page-section active">
+            <div class="page-header">
+              <h1>Barangay Dashboard</h1>
+              <button class="pill-btn" onclick="switchTab('requests')">Open request Queue</button>
+            </div>
+            <div class="grid-4">
+              <div class="stat-card"><span class="stat-label">Pending Requests</span><span class="stat-value" id="stat-pending">0</span></div>
+              <div class="stat-card"><span class="stat-label">For Release Today</span><span class="stat-value" id="stat-ready">0</span></div>
+              <div class="stat-card"><span class="stat-label">Collection Today</span><span class="stat-value">₱1,280</span></div>
+              <div class="stat-card"><span class="stat-label">Appointments</span><span class="stat-value">9</span></div>
+            </div>
+            <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:18px;">
+              <div class="panel">
+                <h3>Incoming Request</h3>
+                <p class="page-subtitle">Latest submissions to your barangay</p>
+                <table>
+                  <thead><tr><th>Ref</th><th>Resident</th><th>Document</th><th>Status</th></tr></thead>
+                  <tbody id="dash-req-table"></tbody>
+                </table>
+              </div>
+              <div class="panel">
+                <h3>Quick Actions</h3>
+                <button class="pill-btn" style="width:100%; margin-top:10px;" onclick="switchTab('residents')">Add resident record</button>
+                <button class="pill-btn" style="width:100%; margin-top:10px;" onclick="switchTab('processing')">Print pending documents</button>
+                <button class="pill-btn" style="width:100%; margin-top:10px;" onclick="switchTab('reports')">Generate monthly report</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. RESIDENT MANAGEMENT[cite: 24] -->
+          <section id="residents" class="page-section">
+            <div class="page-header">
+              <h1>Resident Management</h1>
+              <button class="pill-btn" onclick="document.getElementById('res-form-panel').scrollIntoView({behavior: 'smooth'})">+ Add Resident</button>
+            </div>
+            <div class="panel" id="res-form-panel">
+              <h3 style="margin-bottom:10px;">Add New Resident Record (Database)</h3>
+              <div class="form-inline">
+                <input type="text" id="res-name" placeholder="Full Name" />
+                <input type="text" id="res-purok" placeholder="Purok (e.g. Purok 1)" />
+                <input type="number" id="res-age" placeholder="Age" style="width:80px;" />
+                <select id="res-civil"><option value="Single">Single</option><option value="Married">Married</option></select>
+                <select id="res-voter"><option value="Yes">Voter: Yes</option><option value="No">Voter: No</option></select>
+                <button class="pill-btn" onclick="submitResident()">Save to Database</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>Resident Records</h3>
+              <table>
+                <thead><tr><th>Name</th><th>Purok</th><th>Age</th><th>Civil Status</th><th>Voter</th><th>Status</th></tr></thead>
+                <tbody id="residents-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 3. REQUEST MANAGEMENT[cite: 25] -->
+          <section id="requests" class="page-section">
+            <div class="page-header"><h1>Request Management</h1></div>
+            <div class="grid-4">
+              <div class="stat-card"><span class="stat-label">New</span><span class="stat-value">6</span></div>
+              <div class="stat-card"><span class="stat-label">In Review</span><span class="stat-value">4</span></div>
+              <div class="stat-card"><span class="stat-label">For Payment</span><span class="stat-value">3</span></div>
+              <div class="stat-card"><span class="stat-label">Rejected</span><span class="stat-value">1</span></div>
+            </div>
+            <div class="panel">
+              <h3>Queue</h3>
+              <table>
+                <thead><tr><th>Ref</th><th>Resident</th><th>Document</th><th>Fee</th><th>Status</th></tr></thead>
+                <tbody id="requests-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 4. DOCUMENT PROCESSING[cite: 26] -->
+          <section id="processing" class="page-section">
+            <div class="page-header"><h1>Document Processing</h1></div>
+            <div class="panel">
+              <h3>Active Document Queue</h3>
+              <table>
+                <thead><tr><th>Ref</th><th>Resident</th><th>Document Type</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="processing-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 5. PAYMENT MANAGEMENT[cite: 27] -->
+          <section id="payments" class="page-section">
+            <div class="page-header">
+              <div>
+                <h1>Payment Management</h1>
+                <p class="page-subtitle">Collections remitted to the municipal treasurer weekly.</p>
+              </div>
+            </div>
+            <div class="grid-4">
+              <div class="stat-card gray"><span class="stat-label">Collected today</span><span class="stat-value">₱1,280</span></div>
+              <div class="stat-card gray"><span class="stat-label">Online payments</span><span class="stat-value">68%</span></div>
+              <div class="stat-card gray"><span class="stat-label">Unpaid fees</span><span class="stat-value">₱2,150</span></div>
+              <div class="stat-card gray"><span class="stat-label">For remittance</span><span class="stat-value">₱6,940</span></div>
+            </div>
+            <div class="panel brand-accent">
+              <h3>Transactions</h3>
+              <table>
+                <thead><tr><th>Payment ID</th><th>Method</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody><tr><td>PAY-901</td><td>GCash</td><td>₱50.00</td><td>Paid</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 6. APPOINTMENT MANAGEMENT[cite: 28] -->
+          <section id="appointments" class="page-section">
+            <div class="page-header">
+              <div>
+                <h1>Appointment Management</h1>
+                <p class="page-subtitle">Baybay Barangay Hall • Mon–Fri, 8:00 AM – 5:00 PM</p>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="stat-card gray"><span class="stat-label">Booked today</span><span class="stat-value">9</span></div>
+              <div class="stat-card gray"><span class="stat-label">No-shows (wk.)</span><span class="stat-value">3</span></div>
+              <div class="stat-card gray"><span class="stat-label">Slots per hour</span><span class="stat-value">4</span></div>
+            </div>
+            <div class="panel brand-accent">
+              <h3>Requests for confirmation</h3>
+              <table>
+                <thead><tr><th>Ref</th><th>Purpose</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody><tr><td>APT-104</td><td>Document Claim</td><td>Nov 16, 2026</td><td>Confirmed</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 7. DOCUMENT TEMPLATES[cite: 29] -->
+          <section id="templates" class="page-section">
+            <div class="page-header">
+              <div>
+                <h1>Document Templates</h1>
+                <p class="page-subtitle">Templates inherit the municipal letterhead of Burgos.</p>
+              </div>
+              <button class="pill-btn">+ New template</button>
+            </div>
+            <div class="panel brand-accent">
+              <h3>Templates List</h3>
+              <table>
+                <thead><tr><th>Template</th><th>Version</th><th>Last Updated</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Barangay Clearance</td><td>v2.1</td><td>Oct 2026</td><td>Active</td></tr>
+                  <tr><td>Certificate of Indigency</td><td>v1.4</td><td>Sep 2026</td><td>Active</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 8. REPORTS[cite: 30] -->
+          <section id="reports" class="page-section">
+            <div class="page-header">
+              <div>
+                <h1>Reports</h1>
+                <p class="page-subtitle">Baybay, Burgos • Fiscal year 2026</p>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="stat-card gray"><span class="stat-label">Documents issued (YTD)</span><span class="stat-value">1,137</span></div>
+              <div class="stat-card gray"><span class="stat-label">Collections (YTD)</span><span class="stat-value">₱57,220</span></div>
+              <div class="stat-card gray"><span class="stat-label">Avg. turnaround</span><span class="stat-value">1.4 days</span></div>
+            </div>
+          </section>
+
+          <!-- AUDIT TRAIL (SINO, ANO, KAILAN) -->
+          <section id="logs" class="page-section">
+            <div class="page-header">
+              <div>
+                <h1>Database Activity Logs (Audit Trail)</h1>
+                <p class="page-subtitle">Nakatala mula sa database kung SINO, ANO, at KAILAN ginawa ang bawat aksyon.</p>
+              </div>
+              <button class="pill-btn" onclick="loadLogs()">Reload Logs</button>
+            </div>
+            <div class="panel">
+              <table>
+                <thead><tr><th>ID</th><th>SINO (Admin)</th><th>ANO (Action)</th><th>DETALYE</th><th>KAILAN (Date & Time)</th></tr></thead>
+                <tbody id="logs-table"></tbody>
+              </table>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "http://127.0.0.1:8000/api";
+    let loggedInAdmin = "";
+    let portalType = "resident";
+
+    function switchPortal(type) {
+      portalType = type;
+      document.getElementById('tab-resident').classList.toggle('active', type === 'resident');
+      document.getElementById('tab-admin').classList.toggle('active', type === 'admin');
+      
+      document.getElementById('resident-form').style.display = type === 'resident' ? 'block' : 'none';
+      document.getElementById('admin-form').style.display = type === 'admin' ? 'block' : 'none';
+    }
+
+    document.querySelectorAll('#nav-menu li').forEach(item => {
+      item.addEventListener('click', () => {
+        switchTab(item.dataset.target);
+      });
+    });
+
+    function switchTab(targetId) {
+      document.querySelectorAll('#nav-menu li').forEach(li => li.classList.toggle('active', li.dataset.target === targetId));
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.toggle('active', sec.id === targetId));
+      loadAllData();
+    }
+
+    async function handleLogin() {
+      if (portalType === 'resident') {
+        const name = document.getElementById('res-login-name').value;
+        if (!name) {
+          alert("Mangyaring ilagay ang iyong Full Name.");
+          return;
+        }
+        alert(`Maligayang pagdating, ${name}! (Resident Portal View)`);
+        return;
+      }
+
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-pass').value;
+
+      try {
+        const res = await fetch(`${API_URL}/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          document.getElementById('login-error').innerText = data.detail;
+          return;
+        }
+
+        loggedInAdmin = data.admin_name;
+        document.getElementById('current-admin-display').innerText = loggedInAdmin;
+        
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('app-container').style.display = 'block';
+
+        switchTab('dashboard');
+      } catch (err) {
+        document.getElementById('login-error').innerText = "Hindi maka-connect sa backend server (main.py). Siguruhing umaandar ang uvicorn.";
+      }
+    }
+
+    function handleLogout() {
+      loggedInAdmin = "";
+      document.getElementById('app-container').style.display = 'none';
+      document.getElementById('login-screen').style.display = 'flex';
+    }
+
+    async function loadAllData() {
+      try {
+        const res = await fetch(`${API_URL}/dashboard`);
+        const data = await res.json();
+        document.getElementById('stat-pending').innerText = data.pending_requests;
+        document.getElementById('stat-ready').innerText = data.for_release;
+        
+        document.getElementById('dash-req-table').innerHTML = data.recent_requests.map(r => `
+          <tr><td><strong>${r.ref_no}</strong></td><td>${r.resident_name}</td><td>${r.document_type}</td><td>${r.status}</td></tr>
+        `).join('');
+
+        const resFetch = await fetch(`${API_URL}/residents`);
+        const residents = await resFetch.json();
+        document.getElementById('residents-table').innerHTML = residents.map(r => `
+          <tr><td>${r.full_name}</td><td>${r.purok}</td><td>${r.age}</td><td>${r.civil_status}</td><td>${r.is_voter}</td><td>${r.status}</td></tr>
+        `).join('');
+
+        const reqFetch = await fetch(`${API_URL}/requests`);
+        const requests = await reqFetch.json();
+        document.getElementById('requests-table').innerHTML = requests.map(r => `
+          <tr><td><strong>${r.ref_no}</strong></td><td>${r.resident_name}</td><td>${r.document_type}</td><td>₱${r.fee}</td><td>${r.status}</td></tr>
+        `).join('');
+
+        document.getElementById('processing-table').innerHTML = requests.map(r => `
+          <tr>
+            <td><strong>${r.ref_no}</strong></td><td>${r.resident_name}</td><td>${r.document_type}</td><td><strong>${r.status}</strong></td>
+            <td>
+              <button class="pill-btn" onclick="updateStatus(${r.id}, 'Ready')">Mark Ready</button>
+              <button class="pill-btn" onclick="updateStatus(${r.id}, 'Released')">Release</button>
+            </td>
+          </tr>
+        `).join('');
+
+        loadLogs();
+      } catch (e) {
+        console.error("Database sync error", e);
+      }
+    }
+
+    async function submitResident() {
+      const payload = {
+        admin_user: loggedInAdmin,
+        full_name: document.getElementById('res-name').value,
+        purok: document.getElementById('res-purok').value,
+        age: parseInt(document.getElementById('res-age').value),
+        civil_status: document.getElementById('res-civil').value,
+        is_voter: document.getElementById('res-voter').value
+      };
+      if (!payload.full_name || !payload.purok || !payload.age) return alert("Punan ang lahat ng impormasyon ng residente.");
+
+      await fetch(`${API_URL}/residents`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      document.getElementById('res-name').value = "";
+      document.getElementById('res-purok').value = "";
+      document.getElementById('res-age').value = "";
+      loadAllData();
+      alert("Matagumpay na naidagdag ang residente sa database!");
+    }
+
+    async function updateStatus(id, newStatus) {
+      await fetch(`${API_URL}/requests/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ admin_user: loggedInAdmin, status: newStatus })
+      });
+      loadAllData();
+    }
+
+    async function loadLogs() {
+      const res = await fetch(`${API_URL}/logs`);
+      const logs = await res.json();
+      document.getElementById('logs-table').innerHTML = logs.map(l => `
+        <tr><td>${l.id}</td><td><strong>${l.sino}</strong></td><td>${l.ano}</td><td>${l.detalye}</td><td>${l.kailan}</td></tr>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

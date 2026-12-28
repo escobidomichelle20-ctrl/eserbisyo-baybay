@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?eserbisyo\.com$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://eserbisyo.com%{REQUEST_URI} [R=302,L,NE]
+
+    RewriteCond %{HTTP_HOST} ^www\.eserbisyo\.com$ [NC]
+    RewriteRule ^ https://eserbisyo.com%{REQUEST_URI} [R=302,L,NE]
+</IfModule>
